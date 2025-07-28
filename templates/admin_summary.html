@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin Summary{% endblock %}
+
+{% block content %}
+  <div class="text-center text-white">
+    <h1 class="text-3xl font-bold mb-4 mt-3">Admin Summary</h1>
+    
+    <div class="row d-flex justify-content-center">
+      <div class="col-md-5 mb-3 mt-2">
+        <div class="card">
+          <h4>Total Users</h4>
+          <p class="text-2xl font-bold">{{ total_users }}</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-3 mt-2">
+        <div class="card">
+          <h4>Total Bookings</h4>
+          <p class="text-2xl font-bold">{{ total_bookings }}</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-3 mt-2">
+        <div class="card">
+          <h4>Occupied Spots</h4>
+          <p class="text-2xl font-bold">{{ occupied_spots }}</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-3 mt-2">
+        <div class="card">
+          <h4>Available Spots</h4>
+          <p class="text-2xl font-bold">{{ available_spots }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Spot Status{% endblock %}
+
+{% block content %}
+<div class="admin-bg p-2">
+    <h1 class="text-3xl mb-4 mt-auto text-center">Parking Spot Status</h1>
+
+    {% for lot in lots %}
+      <div class="card mb-4 p-3 shadow">
+        <h3 class="text-xl font-semibold">{{ lot.name }}</h3>
+        <p>{{ lot.address }}, {{ lot.city }} - {{ lot.pincode }}</p>
+
+        <div class="spot-grid mt-3">
+          {% for spot in lot.spots %}
+            <span class="spot-status badge {{ 'bg-success' if spot.status == 'A' else 'bg-danger' }}">
+              {{ spot.spot_number }} ({{ 'Available' if spot.status == 'A' else 'Occupied' }})
+            </span>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

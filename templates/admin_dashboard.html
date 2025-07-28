@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<main class="flex-grow bg-parking py-2">
+  <div class="container">
+    <h1 class="text-center text-3xl font-bold mb-3 adaptive-title">Admin Dashboard</h1>
+    <p class="text-center mb-3 fs-5 adaptive-paragraph">Manage lots, view users, and track spot status.</p>
+
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>Create Parking Lot</h5>
+          <a href="{{ url_for('create_parking_lot') }}" class="btn btn-primary w-100 mt-3">Create</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>Manage Parking Lots</h5>
+          <a href="{{ url_for('manage_parking_lots') }}" class="btn btn-primary w-100 mt-3">Edit / Delete</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>View Registered Users</h5>
+          <a href="{{ url_for('view_users') }}" class="btn btn-primary w-100 mt-3">View Users</a>
+        </div>
+    </div>
+
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>Spot Status</h5>
+          <a href="{{ url_for('spot_status') }}" class="btn btn-primary w-100 mt-3">Check Status</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>Summary</h5>
+          <a href="{{ url_for('admin_summary') }}" class="btn btn-primary w-100 mt-3">View Summary</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100 text-center p-4">
+          <h5>Logout</h5>
+          <a href="{{ url_for('logout') }}" class="btn btn-danger w-100 mt-3">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

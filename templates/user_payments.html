@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Payment History{% endblock %}
+
+{% block content %}
+<div class="admin-bg p-2">
+    <h1 class="text-2xl font-bold mb-2 text-center">Payment History</h1>
+    {% if payments %}
+      <table class="table table-dark table-striped table-bordered text-center">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Amount Paid</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment in payments %}
+          <tr>
+            <td>{{ payment.booking_id }}</td>
+            <td>₹{{ payment.amount_paid }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="text-end mt-3 me-3 text-lg fw-bold">
+        Total Paid: ₹{{ total_paid }}
+      </div>
+    {% else %}
+      <p>No payments yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

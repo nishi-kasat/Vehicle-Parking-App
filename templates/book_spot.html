@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="text-3xl font-bold mb-4">Book Spot at {{ lot.name }}</h2>
+  <p class="mb-3">{{ lot.address }}, {{ lot.city }} - {{ lot.pincode }}</p>
+  <p class="mb-4">Rate: ₹{{ lot.price }}/hr</p>
+
+  {% if available_spots %}
+    <form method="POST">
+      <div class="grid spot-grid mb-4">
+        {% for spot in available_spots %}
+          <div class="spot-card" onclick="selectSpot('{{ spot.id }}', this)">
+            <input type="radio" name="spot_id" value="{{ spot.id }}" id="spot-{{ spot.id }}" required hidden>
+            <label for="spot-{{ spot.id }}">Spot {{ spot.spot_number }}</label>
+          </div>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary">Book Spot</button>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">No available spots right now.</div>
+  {% endif %}
+</div>
+
+<script>
+  function selectSpot(id, element) {
+    document.querySelectorAll('.spot-card').forEach(card => card.classList.remove('selected'));
+    element.classList.add('selected');
+    document.getElementById('spot-' + id).checked = true;
+  }
+</script>
+{% endblock %}

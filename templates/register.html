@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center p-5">
+  <div class="card bg-dark text-white shadow rounded-4 p-4 w-100" style="max-width: 400px;">
+    <h2 class="text-center fw-bold mb-2">Register</h2>
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="mb-3">
+        <label for="username" class="form-label">Name</label>
+        <input type="text" class="form-control bg-dark text-white border-secondary" id="username" name="username" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" class="form-control bg-dark text-white border-secondary" id="phone" name="phone" pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control bg-dark text-white border-secondary" id="email" name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control bg-dark text-white border-secondary" id="password" name="password" required>
+      </div>
+
+      <div class="mb-4">
+        <label for="confirm_password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control bg-dark text-white border-secondary" id="confirm_password" name="confirm_password" required>
+      </div>
+
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="showPassword" onclick="togglePassword()">
+        <label class="form-check-label" for="showPassword">Show Password</label>
+      </div>
+
+      <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-primary fw-semibold">Register</button>
+      </div>
+
+      <div class="text-center">
+        <small>Already have an account? <a href="{{ url_for('login') }}" class="text-info text-decoration-none">Login</a> here</small>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function togglePassword() {
+    const pwd = document.getElementById("password");
+    const confirmPwd = document.getElementById("confirm_password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+    confirmPwd.type = confirmPwd.type === "password" ? "text" : "password";
+  }
+</script>
+{% endblock %}
